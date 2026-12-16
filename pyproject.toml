@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "github-actions-permission-audit"
+version = "0.1.0"
+description = "Audit GitHub Actions workflows for over-privileged tokens, pwn requests, script injection and unpinned actions."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Umar Mushtaq" }]
+requires-python = ">=3.10"
+keywords = ["github-actions", "ci-security", "least-privilege", "sarif", "supply-chain-security"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://github.com/iamumarmushtaq/github-actions-permission-audit"
+
+[project.scripts]
+github-actions-permission-audit = "github_actions_permission_audit:main"
+
+[tool.setuptools]
+py-modules = ["github_actions_permission_audit"]

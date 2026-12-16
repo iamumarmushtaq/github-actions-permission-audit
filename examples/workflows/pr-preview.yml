@@ -1,0 +1,21 @@
+# Builds a preview for every pull request, including ones from forks.
+name: PR preview
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions: write-all
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Build preview
+        run: |
+          npm install
+          npm run build
+      - name: Announce
+        run: echo "Preview ready for ${{ github.event.pull_request.title }}"

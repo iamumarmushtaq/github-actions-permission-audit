@@ -1,0 +1,27 @@
+# A least-privilege CI workflow: read-only token, pinned actions, no stored credentials.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d5491e7e7124a22dd73fa746ba129c59f9dc6d5d # v4.1.7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@16d7db0cade58ea39e455f285a3fdc3d0b9bdb73 # v4.0.3
+        with:
+          node-version: 20
+      - name: Test
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "Testing: $PR_TITLE"
+          npm ci
+          npm test
